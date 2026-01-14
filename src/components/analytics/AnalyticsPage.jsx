@@ -15,22 +15,19 @@ import Card from '../common/Card';
 
 const AnalyticsPage = ({ transactions, alerts }) => {
 
-  /* =====================
-     Derived analytics
-  ===================== */
 
   const totalAmount = transactions.reduce((s, t) => s + (t.amount || 0), 0);
 
   const fraudTx = transactions.filter(t => t.fraudScore >= 65);
   const fraudAmount = fraudTx.reduce((s, t) => s + t.amount, 0);
 
-  /* ---------- Channel Distribution ---------- */
+
   const channelData = ['ONLINE', 'ATM', 'MOBILE', 'WEB'].map(c => ({
     name: c,
     value: transactions.filter(t => t.channel === c).length
   }));
 
-  /* ---------- Fraud Score Buckets ---------- */
+
   const scoreBuckets = [
     { range: '0–25', count: transactions.filter(t => t.fraudScore < 25).length },
     { range: '25–50', count: transactions.filter(t => t.fraudScore >= 25 && t.fraudScore < 50).length },
@@ -38,19 +35,19 @@ const AnalyticsPage = ({ transactions, alerts }) => {
     { range: '75–100', count: transactions.filter(t => t.fraudScore >= 75).length }
   ];
 
-  /* ---------- Fraud vs Normal ---------- */
+
   const fraudVsNormalData = [
     { name: 'Fraud', value: fraudTx.length },
     { name: 'Normal', value: transactions.length - fraudTx.length }
   ];
 
-  /* ---------- Fraud Count by Status ---------- */
+
   const fraudByStatus = ['SUCCESS', 'FAILED', 'PROCESSING'].map(status => ({
     status,
     count: fraudTx.filter(t => t.status === status).length
   }));
 
-  /* ---------- Fraud Score Trend ---------- */
+
   const trendData = transactions
     .slice(-10)
     .map((t, i) => ({ name: `T${i + 1}`, score: t.fraudScore }));
@@ -65,7 +62,7 @@ const AnalyticsPage = ({ transactions, alerts }) => {
         gradient="from-indigo-600 to-purple-600"
       />
 
-      {/* ================= KPI CARDS ================= */}
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card>
           <div className="flex items-center gap-4">
@@ -110,7 +107,7 @@ const AnalyticsPage = ({ transactions, alerts }) => {
         </Card>
       </div>
 
-      {/* ================= CHART ROW 1 ================= */}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Channel Distribution */}
         <Card>
@@ -142,7 +139,7 @@ const AnalyticsPage = ({ transactions, alerts }) => {
         </Card>
       </div>
 
-      {/* ================= CHART ROW 2 ================= */}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Fraud Score Distribution */}
         <Card>
@@ -173,7 +170,7 @@ const AnalyticsPage = ({ transactions, alerts }) => {
         </Card>
       </div>
 
-      {/* ================= FRAUD SCORE TREND ================= */}
+
       <Card>
         <h3 className="text-lg font-bold mb-4">Fraud Score Trend (Last 10)</h3>
         <ResponsiveContainer width="100%" height={280}>

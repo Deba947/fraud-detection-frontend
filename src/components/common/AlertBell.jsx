@@ -11,7 +11,7 @@ const AlertBell = () => {
 
   const stompClientRef = useRef(null);
 
-  /* ---------- INITIAL UNREAD COUNT ---------- */
+
   const fetchUnreadCount = async () => {
     const res = await axios.get(
       "http://localhost:9090/api/fraud/alerts/unread-count"
@@ -19,7 +19,7 @@ const AlertBell = () => {
     setUnreadCount(res.data || 0);
   };
 
-  /* ---------- WEBSOCKET SETUP ---------- */
+
   useEffect(() => {
     fetchUnreadCount();
 
@@ -32,7 +32,7 @@ const AlertBell = () => {
         client.subscribe("/topic/fraud-alerts", message => {
           const alert = JSON.parse(message.body);
 
-          // 🔴 increment unread count
+          // increment unread count
           setUnreadCount(prev => prev + 1);
 
           // add alert to dropdown list
@@ -49,7 +49,7 @@ const AlertBell = () => {
     };
   }, []);
 
-  /* ---------- OPEN BELL ---------- */
+
   const openBell = async () => {
     const res = await axios.get(
       "http://localhost:9090/api/fraud/alerts/unread"
@@ -67,7 +67,7 @@ const AlertBell = () => {
     setOpen(true);
   };
 
-  /* ---------- CLICK HANDLER ---------- */
+
   const handleBellClick = () => {
     if (!open) {
       openBell();
@@ -79,12 +79,12 @@ const AlertBell = () => {
 
   return (
     <div className="relative">
-      {/* 🔔 Bell */}
+      {/* Bell */}
       <div
         onClick={handleBellClick}
         className="cursor-pointer relative"
       >
-        {/* 🔥 Shake UNTIL read */}
+        {/* Shake UNTIL read */}
         <div
           className={`inline-block ${
             unreadCount > 0 ? "animate-bell" : ""
@@ -93,7 +93,7 @@ const AlertBell = () => {
           <Bell className="w-6 h-6 text-gray-700 hover:text-red-600 transition" />
         </div>
 
-        {/* 🔴 Badge */}
+        {/*  Badge */}
         {unreadCount > 0 && (
           <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
             {unreadCount}

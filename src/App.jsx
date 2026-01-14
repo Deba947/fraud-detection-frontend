@@ -6,7 +6,7 @@ import TransactionsPage from './components/transactions/TransactionsPage';
 import FraudAlertsPage from './components/fraud/FraudAlertsPage';
 import HighRiskAccountsPage from './components/highrisk/HighRiskAccountsPage';
 import ManualFraudTestPage from './components/manual/ManualFraudTestPage';
-import AnalyticsPage from './components/analytics/AnalyticsPage'; // ✅ already added
+import AnalyticsPage from './components/analytics/AnalyticsPage';
 import MainLayout from './components/layout/MainLayout';
 import Loading from './components/common/Loading';
 import { useTransactions } from './hooks/useTransactions';
@@ -68,7 +68,7 @@ const AppContent = () => {
           />
         );
 
-      case 'analytics': // ✅ NEW CASE
+      case 'analytics':
         return (
           <AnalyticsPage
             transactions={transactions}
